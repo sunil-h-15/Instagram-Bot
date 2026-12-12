@@ -274,7 +274,10 @@ elif page == "💬 Engagement Planner":
 
 
 elif page == "🌐 Browser Tools":
-    show_browser_tools()
+    if os.getenv("STREAMLIT_CLOUD"):
+        st.warning("Browser Tools are available only when running the application locally.")
+    else:
+        show_browser_tools()
 
 
 st.divider()
