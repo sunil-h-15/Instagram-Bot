@@ -8,7 +8,10 @@ from hashtag_manager import show_hashtag_manager
 from media_manager import show_media_manager
 from scheduler import show_scheduler
 from engagement import show_engagement_planner
-from browser_tools import show_browser_tools
+import os
+
+if not os.getenv("STREAMLIT_CLOUD"):
+    from browser_tools import show_browser_tools
 
 
 st.set_page_config(
